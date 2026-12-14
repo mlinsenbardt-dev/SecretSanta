@@ -1,4 +1,6 @@
 #!/usr/bin/python
 
-#Below is the AppPassword generated from Google for this account. See reference: https://www.abstractapi.com/guides/sending-email-with-python
+#This gmail account needs to have an App Password and 2 factor authentication setup!
+#HOWTO SETUP APP PASSWORD
+#https://support.google.com/mail/thread/205453566/how-to-generate-an-app-password?hl=en
 cred_password = 'yourgapppassword'

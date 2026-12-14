@@ -133,6 +133,10 @@ def check_repeats(oldlistfile,newlist):
 	index = 0
 	oldlist.sort(key=sortfullname)
 
+	#It's possible to get the backup file for a different exchange. For now check the length
+	if len(oldlist) != len(newlist):
+		return False
+
 	#if we get a match from last years list return true
 	for x in oldlist:
 		if ((x[0].first_name == newlist[index][0].first_name) &
@@ -147,11 +151,16 @@ def check_repeats(oldlistfile,newlist):
 
 def main(argv):
 	#Globals
-	lastYear = '2023'
-	thisYear = '2024'
+	lastYear = '2025'
+	thisYear = '2026'
 	inputFile = ''
 	outputFile = ''
 	testRun = False
+	#This gmail account needs to have an App Password and 2 factor authentication setup!
+	#HOWTO SETUP APP PASSWORD
+	#https://support.google.com/mail/thread/205453566/how-to-generate-an-app-password?hl=en
+	devEmail = '[your gmail address]'
+
 	try:
 		opts, args = getopt.getopt(argv,"hti:o:",["ifile=","ofile="])
 	except getopt.GetoptError:
@@ -170,7 +179,10 @@ def main(argv):
 		elif opt in ("-o", "--ofile"):
 			outputFile = arg
 		elif opt == '-t':
-			inputFile = 'inputDataFile.xml' # <- Need to add as an argument for UI eventually
+			#UNCOMMENT the following line if testing using a backup xml file from a previous list
+			#inputFile = 'backup_master' + lastYear + '.xml'
+			#This test uses an input list generated using ListWizard.py
+			inputFile = 'participantList' + thisYear + '.xml' # <- Need to add as an argument for UI eventually
 			outputFile = 'backup_master' + thisYear + '.xml'
 			testRun = True
 		else:
@@ -202,12 +214,14 @@ def main(argv):
 	while (distinct == False):
 		random.shuffle(receivers)
 		check = list(zip(receivers,senders))
+		logging.info("Making a list")
 		for x in check:
 			#If we get a matching pair, try again
 			if((x[0] == x[1]) | 
 				#prevent us from getting the same person in consequetive years
 				#this is assuming that last year's xml is in our format! Perhaps this could be a variable next year?
 				(check_repeats('backup_master' + lastYear + '.xml',check))):
+					logging.info("checking it twice")
 					distinct = False
 					break
 			else:
@@ -257,9 +271,8 @@ def main(argv):
 	logging.info("master list: \n%s", master_list) 
 
 	#email code
-	#This is the email containing the backup xml and the string representation of the list. It will only be sent to the admin account.
-	strFrom = '[your gmail address]'
-	strTo = '[your gmail address]'
+	strFrom = devEmail
+	strTo = devEmail
 	subject = 'Secret Santa Master List ' + thisYear + (" TEST" if testRun else " FINAL")
 	body = """<br>
 			    <b>Merry Christmas everyone!</b>
@@ -282,7 +295,7 @@ def main(argv):
 	#usage: SecretSanta.py -t
 	if(testRun != True):
 		for user in check:
-			strFrom = '[your gmail address]'
+			strFrom = devEmail
 			strTo = user[0].email
 			subject = str(user[0].first_name) + ' Secret Santa ' + thisYear
 
