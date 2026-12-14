@@ -1,14 +1,23 @@
 #README
-#SecretSantaScript 2024
+#SecretSantaScript 2026
 
 #Prerequisites
+You must have the following setup before running the ListWizard
+1. Working python runtime environment
+2. A list of contacts for the participants. The script needs a first and last name and an email for each participant.
+
 You must have the following setup before running the SecretSantaScript
 1. Working python runtime environment
-2. 'inputDataFile.xml' file in correct format
+2. 'participantList.xml' file in correct format. This can be the output from running the ListWizard or something formatted similarly.
 3. 'backup_master.xml' file in correct format if you are running the repetition test
-4. Valid gmail account with 2-factor authentication and an unused AppPassword (ref https://www.abstractapi.com/guides/sending-email-with-python)
+4. Valid gmail account with 2-factor authentication and an unused AppPassword (ref https://support.google.com/mail/thread/205453566/how-to-generate-an-app-password?hl=en)
 
-#How to use
+#How to use ListWizard script
+1. Run the script: ListWizard.py
+2. Respond to each of the prompts for input. 
+3. The script should generate a 'Users' xml file named 'participantList.xml'
+
+#How to use SecretSanta script
 1. Alter the script to use your email address and the application password for your gmail account
 2. If you are using a backup file from a previous year the script will use it to prevent getting repeat exchanges.
 Currently the script is looking for an xml named "backup_master2023.xml" in the working directory. Make sure
@@ -17,8 +26,7 @@ that this file is present if you wish to use this functionality.
 section
 4. Run the script: SecretSanta.py -i [inputfile.xml] -o *[outputfile.xml]
 
-*Note: Here the output file xml is the name of the file created during the script execution. If you need
-to change the name of the previous years' backup file it will need to be done in the script manually 
+*Note: Here the output file xml is the name of the file created during the script execution. This output file can be used as an input for next year to prevent getting the same person that year.
 
 If all is well, you should receive an email with the backup xml file as an attachment in your developer email
 account and each of the participants should be sent an email with the name of the person they are buying a 
@@ -33,6 +41,6 @@ email and xml document for you to check the results.
 
 CHANGELOG
 ---------
-1. Fixed a bug in generating a list from a backup file
-2. Added more exception handling to critical sections of script
-3. Added python logging functionality and copy stdout to file in working directory
+1. Created ListWizard script file to guide in the generation of input xml files
+2. Replaced multiple hard coded strings with a variable.
+3. Fixed a few bugs in SecretSanta script file and updated references to Google App Password creation.
